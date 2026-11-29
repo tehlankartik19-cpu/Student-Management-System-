@@ -1,0 +1,12 @@
+Student-Management-System/
+│
+├── C-Application/
+│   ├── main.c
+│   └── students.dat
+│
+├── Website/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+└── README.md

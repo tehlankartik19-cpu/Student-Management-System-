@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>StudentMS</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#students">Students</a>
+        <a href="#about">About Project</a>
+
+        <div class="sidebar-footer">
+            <p>Student Management System</p>
+            <small>Version 1.0</small>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Student Management System</p>
+            </div>
+            <span class="admin">Admin Panel</span>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Courses</p>
+                <h2 id="totalCourses">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Percentage</p>
+                <h2 id="averagePercentage">0%</h2>
+            </div>
+        </section>
+
+        <section class="student-section" id="students">
+            <div class="section-header">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>Manage your student information</p>
+                </div>
+
+                <button class="add-btn" onclick="openForm()">
+                    + Add Student
+                </button>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by name or roll number..."
+                oninput="displayStudents()"
+            >
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No.</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Course</th>
+                            <th>Percentage</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <h2>About This Project</h2>
+            <p>
+                Student Management System is a project developed
+                using C programming, HTML, CSS and JavaScript.
+                It helps manage student records efficiently.
+            </p>
+        </section>
+
+        <footer>
+            Student Management System | Project Portfolio
+        </footer>
+    </main>
+
+    <!-- Student Form -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+                <label>Roll Number</label>
+                <input type="number" id="roll" min="1" required>
+
+                <label>Student Name</label>
+                <input type="text" id="name" maxlength="49" required>
+
+                <label>Age</label>
+                <input type="number" id="age" min="1" max="100" required>
+
+                <label>Course</label>
+                <input type="text" id="course" maxlength="49" required>
+
+                <label>Marks (5 Subjects)</label>
+                <div class="marks-grid">
+                    <input type="number" id="mark1" placeholder="Subject 1" min="0" max="100" required>
+                    <input type="number" id="mark2" placeholder="Subject 2" min="0" max="100" required>
+                    <input type="number" id="mark3" placeholder="Subject 3" min="0" max="100" required>
+                    <input type="number" id="mark4" placeholder="Subject 4" min="0" max="100" required>
+                    <input type="number" id="mark5" placeholder="Subject 5" min="0" max="100" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="add-btn">Save Student</button>
+                    <button type="button" class="cancel-btn" onclick="closeForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
